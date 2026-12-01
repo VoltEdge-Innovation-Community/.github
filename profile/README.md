@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/VoltEdge-Innovation-Community.png?size=200" width="120" alt="VoltEdge Innovation Community logo" />
+  <img src="https://avatars.githubusercontent.com/u/346808446?s=400&u=383c94c7c33f5ce8e23f2c1708df9d383729dcc3&v=4" width="120" alt="VoltEdge Innovation Community logo" />
 </p>
 
 <p align="center">
@@ -63,17 +63,6 @@
 </details>
 
 <details open>
-  <summary><code>Community</code></summary>
-  <p align="center">
-    <code>Join our community on Discord.</code><br />
-    <a href="https://joinvicserver.pages.dev"><img src="https://img.shields.io/badge/Open%20Discord-joinvicserver.pages.dev-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Open Discord" /></a>
-  </p>
-  <p align="center">
-    <code>Membership decisions remain with VIC.</code>
-  </p>
-</details>
-
-<details open>
   <summary><code>Repositories</code></summary>
   <table width="100%" align="center">
     <tr>
@@ -83,10 +72,6 @@
       <td align="center"><a href="https://github.com/VoltEdge-Innovation-Community/vic-web"><img src="https://img.shields.io/badge/vic--web-Website%20source-181717?style=flat-square&logo=github&logoColor=white" alt="vic-web repository" /></a></td>
     </tr>
   </table>
-  <p align="center">
-    <code>Website: https://vic.relybal.com</code><br />
-    <code>Canonical domain: vic.relybal.com</code>
-  </p>
 </details>
 
 <details open>
