@@ -1,4 +1,24 @@
 <p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=transparent&fontColor=5ad1d8&fontSize=40&height=80&width=900&text=VoltEdge+Innovation+Community&font=JetBrains+Mono" alt="VoltEdge Innovation Community" />
+</p>
+
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=18&pause=1200&color=5ad1d8&center=true&vCenter=true&width=900&height=40&lines=Driven+by+Volts%2C+Defined+by+Vision.;Student-driven+STEM+%26+Technology+Community;Peer+Learning+%7C+Collaboration+%7C+Innovation" alt="Typing headline" />
+</p>
+
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=transparent&fontColor=5ad1d8&fontSize=36&height=70&width=900&text=VoltEdge+Innovation+Community&font=JetBrains+Mono" alt="VoltEdge Innovation Community" />
+</p>
+
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=18&pause=1200&color=5ad1d8&center=true&vCenter=true&width=900&height=40&lines=Driven+by+Volts%2C+Defined+by+Vision.;Student-driven+STEM+%26+Technology+Community;Peer+Learning+%7C+Collaboration+%7C+Innovation" alt="Typing headline" />
+</p>
+
+<p align="center">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=VoltEdge-Innovation-Community&theme=github_dark" alt="VoltEdge live stats" width="100%" />
+</p>
+
+<p align="center">
   <img src="https://avatars.githubusercontent.com/u/346808446?s=400&u=383c94c7c33f5ce8e23f2c1708df9d383729dcc3&v=4" width="120" alt="VoltEdge Innovation Community logo" />
 </p>
 
