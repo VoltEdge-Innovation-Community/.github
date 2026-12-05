@@ -167,6 +167,7 @@ const contributorTotals = new Map();
 const contributorRepos = new Map();
 const contributorPrivate = new Map();
 const repoCommitCounts = new Map();
+let totalCommitsAll = 0;
 for (const repo of commitSources) {
   const counts = await repoContributors(repo);
   let repoTotal = 0;
@@ -181,6 +182,7 @@ for (const repo of commitSources) {
       contributorRepos.set(who, perRepo);
     }
   }
+  totalCommitsAll += repoTotal;
   if (!repo.isPrivate) repoCommitCounts.set(repo.name, repoTotal);
 }
 for (const who of [...contributorTotals.keys()]) {
@@ -307,13 +309,15 @@ const statCells = [
   [String(total30), 'commits · 30d', 'activity', C.text2],
   [String(openIssues), 'open issues', 'all repos', C.text],
   [String(openPRs), 'open PRs', 'all repos', C.text2],
-  [String(languages.length), 'languages', 'in public repos', C.accent],
+  [String(languages.length), 'languages', 'all repos', C.accent],
+  [String(totalCommitsAll), 'total commits', 'all time · all repos', C.green],
 ];
 
 function statsSvg(mobile) {
   if (mobile) {
     const cells = statCells.map(([value, label, sub, color], index) => {
-      const x = index % 2 === 0 ? 110 : 330;
+      const lastOdd = statCells.length % 2 === 1 && index === statCells.length - 1;
+      const x = lastOdd ? 220 : index % 2 === 0 ? 110 : 330;
       const y = 92 + Math.floor(index / 2) * 104;
       return `    <g text-anchor="middle" font-family="${MONO}">
       <text x="${x}" y="${y}" fill="${color}" font-size="34" font-weight="500">${esc(value)}</text>
@@ -321,13 +325,14 @@ function statsSvg(mobile) {
       <text x="${x}" y="${y + 40}" fill="${C.text3}" font-size="11">${esc(sub)}</text>
     </g>`;
     });
-    return svg(440, 680, `Live organization statistics for ${org.name}`, `  ${terminalBar(440, '~/stats')}
-  <line x1="220" y1="46" x2="220" y2="680" stroke="${C.grid}"/>
-${[150, 254, 358, 462, 566].map((y) => `  <line x1="20" y1="${y}" x2="420" y2="${y}" stroke="${C.grid}"/>`).join('\n')}
+    return svg(440, 780, `Live organization statistics for ${org.name}`, `  ${terminalBar(440, '~/stats')}
+  <line x1="220" y1="46" x2="220" y2="780" stroke="${C.grid}"/>
+${[150, 254, 358, 462, 566, 670].map((y) => `  <line x1="20" y1="${y}" x2="420" y2="${y}" stroke="${C.grid}"/>`).join('\n')}
 ${cells.join('\n')}`);
   }
   const cells = statCells.map(([value, label, sub, color], index) => {
-    const x = 115 + (index % 4) * 230;
+    const lastOdd = statCells.length % 4 !== 0 && index === statCells.length - 1;
+    const x = lastOdd ? 460 : 115 + (index % 4) * 230;
     const y = 105 + Math.floor(index / 4) * 105;
     return `    <g text-anchor="middle" font-family="${MONO}">
       <text x="${x}" y="${y}" fill="${color}" font-size="36" font-weight="500">${esc(value)}</text>
@@ -335,9 +340,9 @@ ${cells.join('\n')}`);
       <text x="${x}" y="${y + 44}" fill="${C.text3}" font-size="10">${esc(sub)}</text>
     </g>`;
   });
-  return svg(920, 370, `Live organization statistics for ${org.name}`, `  ${terminalBar(920, '~/stats --live', `refreshed ${stamp}`)}
-${[230, 460, 690].map((x) => `  <line x1="${x}" y1="46" x2="${x}" y2="370" stroke="${C.grid}"/>`).join('\n')}
-${[165, 270].map((y) => `  <line x1="20" y1="${y}" x2="900" y2="${y}" stroke="${C.grid}"/>`).join('\n')}
+  return svg(920, 480, `Live organization statistics for ${org.name}`, `  ${terminalBar(920, '~/stats --live', `refreshed ${stamp}`)}
+${[230, 460, 690].map((x) => `  <line x1="${x}" y1="46" x2="${x}" y2="480" stroke="${C.grid}"/>`).join('\n')}
+${[165, 270, 375].map((y) => `  <line x1="20" y1="${y}" x2="900" y2="${y}" stroke="${C.grid}"/>`).join('\n')}
 ${cells.join('\n')}`);
 }
 
