@@ -100,7 +100,7 @@ let privateRepos = '—';
 let privateRepoNodes = [];
 try {
   const privateData = await graphql(
-    `query($login: String!) { organization(login: $login) { repositories(first: 100, privacy: PRIVATE) { totalCount nodes { name isArchived } } } }`,
+    `query($login: String!) { organization(login: $login) { repositories(first: 100, privacy: PRIVATE) { totalCount nodes { name isArchived isFork stargazerCount forkCount languages(first: 10) { edges { size node { name color } } } issues(states: OPEN) { totalCount } pullRequests(states: OPEN) { totalCount } } } } }`,
     { login: ORG }
   );
   privateRepos = String(privateData.organization.repositories.totalCount);
@@ -114,14 +114,15 @@ const commitSources = [
 ];
 const publicRepos = org.repositories.totalCount;
 const totalRepos = privateRepos === '—' ? String(publicRepos) : String(publicRepos + Number(privateRepos));
+const allRepos = [...repos, ...privateRepoNodes];
 const repoCount = org.repositories.totalCount;
-const stars = repos.reduce((sum, repo) => sum + repo.stargazerCount, 0);
-const forks = repos.reduce((sum, repo) => sum + repo.forkCount, 0);
-const openIssues = repos.reduce((sum, repo) => sum + repo.issues.totalCount, 0);
-const openPRs = repos.reduce((sum, repo) => sum + repo.pullRequests.totalCount, 0);
+const stars = allRepos.reduce((sum, repo) => sum + repo.stargazerCount, 0);
+const forks = allRepos.reduce((sum, repo) => sum + repo.forkCount, 0);
+const openIssues = allRepos.reduce((sum, repo) => sum + repo.issues.totalCount, 0);
+const openPRs = allRepos.reduce((sum, repo) => sum + repo.pullRequests.totalCount, 0);
 
 const languageMap = new Map();
-for (const repo of repos.filter((item) => !item.isFork)) {
+for (const repo of allRepos.filter((item) => !item.isFork)) {
   for (const edge of repo.languages.edges) {
     const entry = languageMap.get(edge.node.name) ?? { size: 0, color: edge.node.color };
     entry.size += edge.size;

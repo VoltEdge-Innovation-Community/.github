@@ -10,20 +10,20 @@
   
   <g font-family="Consolas, 'SFMono-Regular', monospace">
     <text x="20" y="84" fill="#a3a9b8" font-size="13">JavaScript</text>
-    <text x="420" y="84" text-anchor="end" fill="#7a8296" font-size="12">43%</text>
+    <text x="420" y="84" text-anchor="end" fill="#7a8296" font-size="12">52%</text>
     <rect x="20" y="92" width="400" height="9" rx="4" fill="#151d2b"/>
-    <rect x="20" y="92" width="170.4" height="9" rx="4" fill="#f1e05a"/>
+    <rect x="20" y="92" width="207.8" height="9" rx="4" fill="#f1e05a"/>
   </g>
   <g font-family="Consolas, 'SFMono-Regular', monospace">
     <text x="20" y="126" fill="#a3a9b8" font-size="13">CSS</text>
-    <text x="420" y="126" text-anchor="end" fill="#7a8296" font-size="12">32%</text>
+    <text x="420" y="126" text-anchor="end" fill="#7a8296" font-size="12">27%</text>
     <rect x="20" y="134" width="400" height="9" rx="4" fill="#151d2b"/>
-    <rect x="20" y="134" width="126.1" height="9" rx="4" fill="#663399"/>
+    <rect x="20" y="134" width="105.0" height="9" rx="4" fill="#663399"/>
   </g>
   <g font-family="Consolas, 'SFMono-Regular', monospace">
     <text x="20" y="168" fill="#a3a9b8" font-size="13">HTML</text>
-    <text x="420" y="168" text-anchor="end" fill="#7a8296" font-size="12">25%</text>
+    <text x="420" y="168" text-anchor="end" fill="#7a8296" font-size="12">21%</text>
     <rect x="20" y="176" width="400" height="9" rx="4" fill="#151d2b"/>
-    <rect x="20" y="176" width="99.4" height="9" rx="4" fill="#e34c26"/>
+    <rect x="20" y="176" width="83.2" height="9" rx="4" fill="#e34c26"/>
   </g>
 </svg>
