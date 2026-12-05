@@ -93,8 +93,21 @@ try {
 
 const repos = org.repositories.nodes;
 // The .github repository only holds the profile README and its telemetry, so
-// it is excluded from project rankings and commit activity.
+// it is excluded from the repository leaderboard only.
 const projectRepos = repos.filter((repo) => repo.name !== '.github');
+
+let privateRepos = '—';
+try {
+  const privateData = await graphql(
+    `query($login: String!) { organization(login: $login) { repositories(first: 1, privacy: PRIVATE) { totalCount } } }`,
+    { login: ORG }
+  );
+  privateRepos = String(privateData.organization.repositories.totalCount);
+} catch {
+  // Counting private repos needs a token with organization access.
+}
+const publicRepos = org.repositories.totalCount;
+const totalRepos = privateRepos === '—' ? String(publicRepos) : String(publicRepos + Number(privateRepos));
 const repoCount = org.repositories.totalCount;
 const stars = repos.reduce((sum, repo) => sum + repo.stargazerCount, 0);
 const forks = repos.reduce((sum, repo) => sum + repo.forkCount, 0);
@@ -118,7 +131,7 @@ const languageTotal = languages.reduce((sum, lang) => sum + lang.size, 0) || 1;
 const since = new Date(Date.now() - 30 * 86400000).toISOString();
 const commitDates = (
   await Promise.all(
-    projectRepos
+    repos
       .filter((repo) => !repo.isArchived)
       .map(async (repo) => {
         const list = await rest(`/repos/${ORG}/${repo.name}/commits?since=${since}&per_page=100`);
@@ -146,7 +159,7 @@ async function repoContributors(repo) {
 const contributorTotals = new Map();
 const contributorRepos = new Map();
 const repoCommitCounts = new Map();
-for (const repo of projectRepos) {
+for (const repo of repos) {
   const counts = await repoContributors(repo);
   let repoTotal = 0;
   for (const [who, amount] of counts) {
@@ -232,7 +245,7 @@ function terminalBar(w, title, meta = '') {
 
 // --------------------------------------------------------------- banner
 function bannerSvg(mobile) {
-  const signal = `${repoCount} repos · ${stars} stars · ${members} members · ${contributors} contributors`;
+  const signal = `${totalRepos} repos · ${stars} stars · ${members} members · ${contributors} contributors`;
   if (mobile) {
     return svg(440, 280, `Live telemetry banner for ${org.name}`, `  ${terminalBar(440, `${org.login.toLowerCase()}@github`)}
   <g font-family="${MONO}">
@@ -241,7 +254,7 @@ function bannerSvg(mobile) {
     <text x="20" y="128" fill="${C.accent}" font-size="13">$ mission</text>
     <text x="20" y="148" fill="${C.text2}" font-size="12">${esc(TAGLINE)}</text>
     <text x="20" y="178" fill="${C.accent}" font-size="13">$ signal</text>
-    <text x="20" y="198" fill="${C.text3}" font-size="11">${esc(`${repoCount} repos · ${stars} stars · ${followers} followers`)}</text>
+    <text x="20" y="198" fill="${C.text3}" font-size="11">${esc(`${totalRepos} repos · ${stars} stars · ${followers} followers`)}</text>
     <text x="20" y="216" fill="${C.text3}" font-size="11">${esc(`${members} members · ${contributors} contributors`)}</text>
     <text x="20" y="244" fill="${C.accent}" font-size="13">$ status</text>
     <text x="20" y="262" fill="${C.text3}" font-size="11">${esc(`${total30} commits · last 30 days`)}</text>
@@ -270,13 +283,17 @@ function bannerSvg(mobile) {
 
 // ---------------------------------------------------------------- stats
 const statCells = [
-  [String(repoCount), 'public repos', 'organization', C.accent],
+  [totalRepos, 'total repos', 'public + private', C.accent],
+  [String(repoCount), 'public repos', 'visible', C.accent],
+  [privateRepos, 'private repos', 'members only', C.gold],
   [String(stars), 'stars', 'across projects', C.gold],
   [String(forks), 'forks', 'community', C.green],
   [String(followers), 'followers', 'on GitHub', C.purple],
   [String(members), 'members', 'organization', C.text],
   [String(contributors), 'contributors', 'public commits', C.text2],
-  [String(total30), 'commits · 30d', 'public activity', C.text2],
+  [String(total30), 'commits · 30d', 'activity', C.text2],
+  [String(openIssues), 'open issues', 'all repos', C.text],
+  [String(openPRs), 'open PRs', 'all repos', C.text2],
   [String(languages.length), 'languages', 'in public repos', C.accent],
 ];
 
@@ -291,9 +308,9 @@ function statsSvg(mobile) {
       <text x="${x}" y="${y + 40}" fill="${C.text3}" font-size="11">${esc(sub)}</text>
     </g>`;
     });
-    return svg(440, 470, `Live organization statistics for ${org.name}`, `  ${terminalBar(440, '~/stats')}
-  <line x1="220" y1="46" x2="220" y2="470" stroke="${C.grid}"/>
-${[150, 254, 358].map((y) => `  <line x1="20" y1="${y}" x2="420" y2="${y}" stroke="${C.grid}"/>`).join('\n')}
+    return svg(440, 680, `Live organization statistics for ${org.name}`, `  ${terminalBar(440, '~/stats')}
+  <line x1="220" y1="46" x2="220" y2="680" stroke="${C.grid}"/>
+${[150, 254, 358, 462, 566].map((y) => `  <line x1="20" y1="${y}" x2="420" y2="${y}" stroke="${C.grid}"/>`).join('\n')}
 ${cells.join('\n')}`);
   }
   const cells = statCells.map(([value, label, sub, color], index) => {
@@ -305,9 +322,9 @@ ${cells.join('\n')}`);
       <text x="${x}" y="${y + 44}" fill="${C.text3}" font-size="10">${esc(sub)}</text>
     </g>`;
   });
-  return svg(920, 270, `Live organization statistics for ${org.name}`, `  ${terminalBar(920, '~/stats --live', `refreshed ${stamp}`)}
-${[230, 460, 690].map((x) => `  <line x1="${x}" y1="46" x2="${x}" y2="270" stroke="${C.grid}"/>`).join('\n')}
-  <line x1="20" y1="165" x2="900" y2="165" stroke="${C.grid}"/>
+  return svg(920, 370, `Live organization statistics for ${org.name}`, `  ${terminalBar(920, '~/stats --live', `refreshed ${stamp}`)}
+${[230, 460, 690].map((x) => `  <line x1="${x}" y1="46" x2="${x}" y2="370" stroke="${C.grid}"/>`).join('\n')}
+${[165, 270].map((y) => `  <line x1="20" y1="${y}" x2="900" y2="${y}" stroke="${C.grid}"/>`).join('\n')}
 ${cells.join('\n')}`);
 }
 
@@ -482,6 +499,6 @@ for (const [name, content] of Object.entries(files)) {
   writeFileSync(join(ASSETS, name), content);
 }
 
-console.log(`Refreshed ${ORG} telemetry: ${repoCount} repos, ${stars} stars, ${followers} followers, ${members} members, ${contributors} contributors, ${total30} commits/30d, ${languages.length} languages`);
+console.log(`Refreshed ${ORG} telemetry: ${totalRepos} repos (${repoCount} public, ${privateRepos} private), ${stars} stars, ${followers} followers, ${members} members, ${contributors} contributors, ${total30} commits/30d, ${languages.length} languages`);
 console.log(`Leaderboard: ${leaderboard.slice(0, 5).map((row) => `${row.login} (${row.commits}, mostly ${row.topRepo})`).join(' | ')}`);
 console.log(`Repos: ${repoLeaderboard.slice(0, 5).map((row) => `${row.name} (${row.commits}c ${row.stars}s ${row.forks}f)`).join(' | ')}`);
