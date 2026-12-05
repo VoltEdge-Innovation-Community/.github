@@ -9,21 +9,21 @@
   <text x="96" y="28" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="13">~/languages --by-size</text>
   <text x="896" y="28" text-anchor="end" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="11">3 languages</text>
   <g font-family="Consolas, 'SFMono-Regular', monospace">
-    <text x="24" y="82" fill="#a3a9b8" font-size="12">CSS</text>
+    <text x="24" y="82" fill="#a3a9b8" font-size="12">JavaScript</text>
     <rect x="170" y="72" width="600" height="11" rx="4" fill="#151d2b"/>
-    <rect x="170" y="72" width="284.1" height="11" rx="4" fill="#663399"/>
-    <text x="800" y="82" fill="#7a8296" font-size="11">47%</text>
+    <rect x="170" y="72" width="258.2" height="11" rx="4" fill="#f1e05a"/>
+    <text x="800" y="82" fill="#7a8296" font-size="11">43%</text>
   </g>
   <g font-family="Consolas, 'SFMono-Regular', monospace">
-    <text x="24" y="116" fill="#a3a9b8" font-size="12">HTML</text>
+    <text x="24" y="116" fill="#a3a9b8" font-size="12">CSS</text>
     <rect x="170" y="106" width="600" height="11" rx="4" fill="#151d2b"/>
-    <rect x="170" y="106" width="224.0" height="11" rx="4" fill="#e34c26"/>
-    <text x="800" y="116" fill="#7a8296" font-size="11">37%</text>
+    <rect x="170" y="106" width="191.1" height="11" rx="4" fill="#663399"/>
+    <text x="800" y="116" fill="#7a8296" font-size="11">32%</text>
   </g>
   <g font-family="Consolas, 'SFMono-Regular', monospace">
-    <text x="24" y="150" fill="#a3a9b8" font-size="12">JavaScript</text>
+    <text x="24" y="150" fill="#a3a9b8" font-size="12">HTML</text>
     <rect x="170" y="140" width="600" height="11" rx="4" fill="#151d2b"/>
-    <rect x="170" y="140" width="91.9" height="11" rx="4" fill="#f1e05a"/>
-    <text x="800" y="150" fill="#7a8296" font-size="11">15%</text>
+    <rect x="170" y="140" width="150.7" height="11" rx="4" fill="#e34c26"/>
+    <text x="800" y="150" fill="#7a8296" font-size="11">25%</text>
   </g>
 </svg>
