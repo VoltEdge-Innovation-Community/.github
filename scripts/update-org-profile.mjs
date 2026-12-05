@@ -97,15 +97,21 @@ const repos = org.repositories.nodes;
 const projectRepos = repos.filter((repo) => repo.name !== '.github');
 
 let privateRepos = '—';
+let privateRepoNodes = [];
 try {
   const privateData = await graphql(
-    `query($login: String!) { organization(login: $login) { repositories(first: 1, privacy: PRIVATE) { totalCount } } }`,
+    `query($login: String!) { organization(login: $login) { repositories(first: 100, privacy: PRIVATE) { totalCount nodes { name isArchived } } } }`,
     { login: ORG }
   );
   privateRepos = String(privateData.organization.repositories.totalCount);
+  privateRepoNodes = privateData.organization.repositories.nodes;
 } catch {
-  // Counting private repos needs a token with organization access.
+  // Reading private repos needs a token with organization access.
 }
+const commitSources = [
+  ...repos.map((repo) => ({ name: repo.name, isArchived: repo.isArchived, isPrivate: false })),
+  ...privateRepoNodes.map((repo) => ({ name: repo.name, isArchived: repo.isArchived, isPrivate: true })),
+];
 const publicRepos = org.repositories.totalCount;
 const totalRepos = privateRepos === '—' ? String(publicRepos) : String(publicRepos + Number(privateRepos));
 const repoCount = org.repositories.totalCount;
@@ -131,7 +137,7 @@ const languageTotal = languages.reduce((sum, lang) => sum + lang.size, 0) || 1;
 const since = new Date(Date.now() - 30 * 86400000).toISOString();
 const commitDates = (
   await Promise.all(
-    repos
+    commitSources
       .filter((repo) => !repo.isArchived)
       .map(async (repo) => {
         const list = await rest(`/repos/${ORG}/${repo.name}/commits?since=${since}&per_page=100`);
@@ -158,18 +164,23 @@ async function repoContributors(repo) {
 }
 const contributorTotals = new Map();
 const contributorRepos = new Map();
+const contributorPrivate = new Map();
 const repoCommitCounts = new Map();
-for (const repo of repos) {
+for (const repo of commitSources) {
   const counts = await repoContributors(repo);
   let repoTotal = 0;
   for (const [who, amount] of counts) {
     repoTotal += amount;
     contributorTotals.set(who, (contributorTotals.get(who) ?? 0) + amount);
-    const perRepo = contributorRepos.get(who) ?? new Map();
-    perRepo.set(repo.name, (perRepo.get(repo.name) ?? 0) + amount);
-    contributorRepos.set(who, perRepo);
+    if (repo.isPrivate) {
+      contributorPrivate.set(who, (contributorPrivate.get(who) ?? 0) + amount);
+    } else {
+      const perRepo = contributorRepos.get(who) ?? new Map();
+      perRepo.set(repo.name, (perRepo.get(repo.name) ?? 0) + amount);
+      contributorRepos.set(who, perRepo);
+    }
   }
-  repoCommitCounts.set(repo.name, repoTotal);
+  if (!repo.isPrivate) repoCommitCounts.set(repo.name, repoTotal);
 }
 for (const who of [...contributorTotals.keys()]) {
   if (who.endsWith('[bot]') || who === 'github-actions') {
@@ -180,9 +191,10 @@ for (const who of [...contributorTotals.keys()]) {
 const contributors = contributorTotals.size;
 const leaderboard = [...contributorTotals.entries()]
   .map(([login, commits]) => {
+    const privateCommits = contributorPrivate.get(login) ?? 0;
     const perRepo = [...(contributorRepos.get(login) ?? new Map()).entries()].sort((a, b) => b[1] - a[1]);
-    const [topRepo, topCommits] = perRepo[0] ?? ['—', 0];
-    return { login, commits, topRepo, topCommits };
+    const [topRepo, topCommits] = perRepo[0] ?? (privateCommits ? ['private repos', privateCommits] : ['—', 0]);
+    return { login, commits, topRepo, topCommits, privateCommits };
   })
   .sort((a, b) => b.commits - a.commits);
 
@@ -415,6 +427,9 @@ function contributorsSvg(mobile) {
   const body = rows.length
     ? rows.map((row, index) => {
       const color = rankColors[index] ?? C.text2;
+      const repoLine = row.topRepo === 'private repos'
+        ? `private repos · ${row.topCommits} commits`
+        : `${row.topRepo} · ${row.topCommits} there${row.privateCommits ? ` · ${row.privateCommits} private` : ''}`;
       if (mobile) {
         const y = 84 + index * 52;
         const barWidth = Math.max(4, (row.commits / max) * 400);
@@ -422,7 +437,7 @@ function contributorsSvg(mobile) {
       <text x="20" y="${y}" fill="${color}" font-size="11">#${index + 1}</text>
       <text x="48" y="${y}" fill="${C.text}" font-size="14">${esc(row.login)}</text>
       <text x="420" y="${y}" text-anchor="end" fill="${C.text2}" font-size="12">${row.commits} commits</text>
-      <text x="48" y="${y + 15}" fill="${C.text3}" font-size="10">${esc(row.topRepo)} · ${row.topCommits} there</text>
+      <text x="48" y="${y + 15}" fill="${C.text3}" font-size="10">${esc(repoLine)}</text>
       <rect x="20" y="${y + 22}" width="400" height="6" rx="3" fill="#151d2b"/>
       <rect x="20" y="${y + 22}" width="${barWidth.toFixed(1)}" height="6" rx="3" fill="${color}"/>
     </g>`;
@@ -432,7 +447,7 @@ function contributorsSvg(mobile) {
       return `<g font-family="${MONO}">
       <text x="24" y="${y}" fill="${color}" font-size="12">#${index + 1}</text>
       <text x="60" y="${y}" fill="${C.text}" font-size="14">${esc(row.login)}</text>
-      <text x="60" y="${y + 14}" fill="${C.text3}" font-size="10">${esc(row.topRepo)} · ${row.topCommits} commits there</text>
+      <text x="60" y="${y + 14}" fill="${C.text3}" font-size="10">${esc(repoLine)}</text>
       <rect x="330" y="${y - 10}" width="420" height="8" rx="4" fill="#151d2b"/>
       <rect x="330" y="${y - 10}" width="${barWidth.toFixed(1)}" height="8" rx="4" fill="${color}"/>
       <text x="880" y="${y}" text-anchor="end" fill="${C.text2}" font-size="12">${row.commits}</text>
