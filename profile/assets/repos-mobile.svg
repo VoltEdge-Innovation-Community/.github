@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 232" width="440" height="232" role="img" aria-label="Repository leaderboard for VoltEdge Innovation Community">
+  <rect x="0.5" y="0.5" width="439" height="231" rx="14" fill="#0b1220" stroke="#223049"/>
+    <rect x="1" y="1" width="438" height="44" rx="14" fill="#111c2e"/>
+  <rect x="1" y="29" width="438" height="16" fill="#111c2e"/>
+  <line x1="1" y1="45.5" x2="439" y2="45.5" stroke="#223049"/>
+  <circle cx="26" cy="23" r="6" fill="#ff5f57"/>
+  <circle cx="48" cy="23" r="6" fill="#febc2e"/>
+  <circle cx="70" cy="23" r="6" fill="#28c840"/>
+  <text x="96" y="28" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="13">~/repositories --leaderboard</text>
+  <text x="416" y="28" text-anchor="end" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="11">3 repos</text>
+  <g font-family="Consolas, 'SFMono-Regular', monospace">
+      <text x="20" y="84" fill="#f5b301" font-size="11">#1</text>
+      <text x="48" y="84" fill="#eef0f5" font-size="14">vic-web</text>
+      <text x="48" y="99" fill="#7a8296" font-size="10">41 commits · 1 stars · 0 forks</text>
+      <rect x="20" y="106" width="400" height="6" rx="3" fill="#151d2b"/>
+      <rect x="20" y="106" width="400.0" height="6" rx="3" fill="#f5b301"/>
+    </g>
+  <g font-family="Consolas, 'SFMono-Regular', monospace">
+      <text x="20" y="136" fill="#d9a441" font-size="11">#2</text>
+      <text x="48" y="136" fill="#eef0f5" font-size="14">.github</text>
+      <text x="48" y="151" fill="#7a8296" font-size="10">12 commits · 0 stars · 0 forks</text>
+      <rect x="20" y="158" width="400" height="6" rx="3" fill="#151d2b"/>
+      <rect x="20" y="158" width="117.1" height="6" rx="3" fill="#d9a441"/>
+    </g>
+  <g font-family="Consolas, 'SFMono-Regular', monospace">
+      <text x="20" y="188" fill="#4cc38a" font-size="11">#3</text>
+      <text x="48" y="188" fill="#eef0f5" font-size="14">VIC</text>
+      <text x="48" y="203" fill="#7a8296" font-size="10">1 commits · 1 stars · 0 forks</text>
+      <rect x="20" y="210" width="400" height="6" rx="3" fill="#151d2b"/>
+      <rect x="20" y="210" width="9.8" height="6" rx="3" fill="#4cc38a"/>
+    </g>
+</svg>

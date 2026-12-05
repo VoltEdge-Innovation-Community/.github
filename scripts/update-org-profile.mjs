@@ -142,14 +142,18 @@ async function repoContributors(repo) {
 }
 const contributorTotals = new Map();
 const contributorRepos = new Map();
+const repoCommitCounts = new Map();
 for (const repo of repos) {
   const counts = await repoContributors(repo);
+  let repoTotal = 0;
   for (const [who, amount] of counts) {
+    repoTotal += amount;
     contributorTotals.set(who, (contributorTotals.get(who) ?? 0) + amount);
     const perRepo = contributorRepos.get(who) ?? new Map();
     perRepo.set(repo.name, (perRepo.get(repo.name) ?? 0) + amount);
     contributorRepos.set(who, perRepo);
   }
+  repoCommitCounts.set(repo.name, repoTotal);
 }
 for (const who of [...contributorTotals.keys()]) {
   if (who.endsWith('[bot]') || who === 'github-actions') {
@@ -165,6 +169,15 @@ const leaderboard = [...contributorTotals.entries()]
     return { login, commits, topRepo, topCommits };
   })
   .sort((a, b) => b.commits - a.commits);
+
+const repoLeaderboard = repos
+  .map((repo) => ({
+    name: repo.name,
+    commits: repoCommitCounts.get(repo.name) ?? 0,
+    stars: repo.stargazerCount,
+    forks: repo.forkCount,
+  }))
+  .sort((a, b) => b.commits - a.commits || b.stars - a.stars || b.forks - a.forks);
 
 const dayKeys = [];
 for (let offset = 29; offset >= 0; offset -= 1) {
@@ -410,6 +423,43 @@ function contributorsSvg(mobile) {
   ${body}`);
 }
 
+// ----------------------------------------------------------- repositories
+function reposSvg(mobile) {
+  const rows = repoLeaderboard.slice(0, mobile ? 6 : 8);
+  const max = Math.max(1, ...rows.map((row) => row.commits));
+  const w = mobile ? 440 : 920;
+  const h = rows.length ? 60 + rows.length * (mobile ? 52 : 38) + 16 : 150;
+  const rankColors = [C.accent, C.gold, C.green];
+  const body = rows.length
+    ? rows.map((row, index) => {
+      const color = rankColors[index] ?? C.text2;
+      const metrics = `${row.commits} commits · ${row.stars} stars · ${row.forks} forks`;
+      if (mobile) {
+        const y = 84 + index * 52;
+        const barWidth = Math.max(4, (row.commits / max) * 400);
+        return `<g font-family="${MONO}">
+      <text x="20" y="${y}" fill="${color}" font-size="11">#${index + 1}</text>
+      <text x="48" y="${y}" fill="${C.text}" font-size="14">${esc(row.name)}</text>
+      <text x="48" y="${y + 15}" fill="${C.text3}" font-size="10">${esc(metrics)}</text>
+      <rect x="20" y="${y + 22}" width="400" height="6" rx="3" fill="#151d2b"/>
+      <rect x="20" y="${y + 22}" width="${barWidth.toFixed(1)}" height="6" rx="3" fill="${color}"/>
+    </g>`;
+      }
+      const y = 84 + index * 38;
+      const barWidth = Math.max(4, (row.commits / max) * 320);
+      return `<g font-family="${MONO}">
+      <text x="24" y="${y}" fill="${color}" font-size="12">#${index + 1}</text>
+      <text x="60" y="${y}" fill="${C.text}" font-size="14">${esc(row.name)}</text>
+      <rect x="330" y="${y - 10}" width="320" height="8" rx="4" fill="#151d2b"/>
+      <rect x="330" y="${y - 10}" width="${barWidth.toFixed(1)}" height="8" rx="4" fill="${color}"/>
+      <text x="880" y="${y}" text-anchor="end" fill="${C.text3}" font-size="10">${esc(metrics)}</text>
+    </g>`;
+    }).join('\n  ')
+    : `<text x="${w / 2}" y="110" text-anchor="middle" fill="${C.text3}" font-family="${MONO}" font-size="12">No public repositories yet</text>`;
+  return svg(w, h, `Repository leaderboard for ${org.name}`, `  ${terminalBar(w, '~/repositories --leaderboard', `${repoCount} repos`)}
+  ${body}`);
+}
+
 const files = {
   'banner.svg': bannerSvg(false),
   'banner-mobile.svg': bannerSvg(true),
@@ -421,6 +471,8 @@ const files = {
   'langs-mobile.svg': langsSvg(true),
   'contributors.svg': contributorsSvg(false),
   'contributors-mobile.svg': contributorsSvg(true),
+  'repos.svg': reposSvg(false),
+  'repos-mobile.svg': reposSvg(true),
 };
 
 for (const [name, content] of Object.entries(files)) {
@@ -429,3 +481,4 @@ for (const [name, content] of Object.entries(files)) {
 
 console.log(`Refreshed ${ORG} telemetry: ${repoCount} repos, ${stars} stars, ${followers} followers, ${members} members, ${contributors} contributors, ${total30} commits/30d, ${languages.length} languages`);
 console.log(`Leaderboard: ${leaderboard.slice(0, 5).map((row) => `${row.login} (${row.commits}, mostly ${row.topRepo})`).join(' | ')}`);
+console.log(`Repos: ${repoLeaderboard.slice(0, 5).map((row) => `${row.name} (${row.commits}c ${row.stars}s ${row.forks}f)`).join(' | ')}`);

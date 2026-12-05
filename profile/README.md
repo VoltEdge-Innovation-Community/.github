@@ -44,6 +44,13 @@
   </picture>
 </p>
 
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/VoltEdge-Innovation-Community/.github/main/profile/assets/repos-mobile.svg" />
+    <img src="https://raw.githubusercontent.com/VoltEdge-Innovation-Community/.github/main/profile/assets/repos.svg" width="100%" alt="Repository leaderboard for VoltEdge Innovation Community" />
+  </picture>
+</p>
+
 <details open>
   <summary><code>About VIC</code></summary>
   <p align="center">
