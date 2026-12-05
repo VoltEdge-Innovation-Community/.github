@@ -92,6 +92,9 @@ try {
 }
 
 const repos = org.repositories.nodes;
+// The .github repository only holds the profile README and its telemetry, so
+// it is excluded from project rankings and commit activity.
+const projectRepos = repos.filter((repo) => repo.name !== '.github');
 const repoCount = org.repositories.totalCount;
 const stars = repos.reduce((sum, repo) => sum + repo.stargazerCount, 0);
 const forks = repos.reduce((sum, repo) => sum + repo.forkCount, 0);
@@ -115,7 +118,7 @@ const languageTotal = languages.reduce((sum, lang) => sum + lang.size, 0) || 1;
 const since = new Date(Date.now() - 30 * 86400000).toISOString();
 const commitDates = (
   await Promise.all(
-    repos
+    projectRepos
       .filter((repo) => !repo.isArchived)
       .map(async (repo) => {
         const list = await rest(`/repos/${ORG}/${repo.name}/commits?since=${since}&per_page=100`);
@@ -143,7 +146,7 @@ async function repoContributors(repo) {
 const contributorTotals = new Map();
 const contributorRepos = new Map();
 const repoCommitCounts = new Map();
-for (const repo of repos) {
+for (const repo of projectRepos) {
   const counts = await repoContributors(repo);
   let repoTotal = 0;
   for (const [who, amount] of counts) {
@@ -170,7 +173,7 @@ const leaderboard = [...contributorTotals.entries()]
   })
   .sort((a, b) => b.commits - a.commits);
 
-const repoLeaderboard = repos
+const repoLeaderboard = projectRepos
   .map((repo) => ({
     name: repo.name,
     commits: repoCommitCounts.get(repo.name) ?? 0,
