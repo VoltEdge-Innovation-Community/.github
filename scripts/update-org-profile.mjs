@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const TOKEN = process.env.PROFILE_TOKEN || process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
+const TOKEN = process.env.ORG_TOKEN || process.env.PROFILE_TOKEN || process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
 if (!TOKEN) {
   console.error('GITHUB_TOKEN is required');
   process.exit(1);
@@ -79,6 +79,18 @@ const orgQuery = `
 const org = (await graphql(orgQuery, { login: ORG })).organization;
 const orgInfo = (await rest(`/orgs/${ORG}`)) ?? {};
 const followers = orgInfo.followers ?? 0;
+
+let members = '—';
+try {
+  const memberData = await graphql(
+    `query($login: String!) { organization(login: $login) { membersWithRole { totalCount } } }`,
+    { login: ORG }
+  );
+  members = String(memberData.organization.membersWithRole.totalCount);
+} catch {
+  // Reading organization membership needs a token with read:org.
+}
+
 const repos = org.repositories.nodes;
 const repoCount = org.repositories.totalCount;
 const stars = repos.reduce((sum, repo) => sum + repo.stargazerCount, 0);
@@ -113,6 +125,26 @@ const commitDates = (
   )
 ).flat();
 const total30 = commitDates.length;
+
+async function repoContributors(repo) {
+  const set = new Set();
+  if (repo.isArchived) return set;
+  for (let page = 1; page <= 5; page += 1) {
+    const list = await rest(`/repos/${ORG}/${repo.name}/commits?per_page=100&page=${page}`);
+    if (!Array.isArray(list) || list.length === 0) break;
+    for (const item of list) {
+      const who = item.author?.login || item.commit?.author?.email;
+      if (who) set.add(who);
+    }
+    if (list.length < 100) break;
+  }
+  return set;
+}
+const contributorSet = new Set();
+for (const set of await Promise.all(repos.map(repoContributors))) {
+  for (const who of set) contributorSet.add(who);
+}
+const contributors = contributorSet.size;
 
 const dayKeys = [];
 for (let offset = 29; offset >= 0; offset -= 1) {
@@ -164,7 +196,7 @@ function terminalBar(w, title, meta = '') {
 
 // --------------------------------------------------------------- banner
 function bannerSvg(mobile) {
-  const signal = `${repoCount} repos · ${stars} stars · ${followers} followers`;
+  const signal = `${repoCount} repos · ${stars} stars · ${members} members · ${contributors} contributors`;
   if (mobile) {
     return svg(440, 280, `Live telemetry banner for ${org.name}`, `  ${terminalBar(440, `${org.login.toLowerCase()}@github`)}
   <g font-family="${MONO}">
@@ -173,8 +205,8 @@ function bannerSvg(mobile) {
     <text x="20" y="128" fill="${C.accent}" font-size="13">$ mission</text>
     <text x="20" y="148" fill="${C.text2}" font-size="12">${esc(TAGLINE)}</text>
     <text x="20" y="178" fill="${C.accent}" font-size="13">$ signal</text>
-    <text x="20" y="198" fill="${C.text3}" font-size="11">${esc(`${repoCount} repos · ${stars} stars`)}</text>
-    <text x="20" y="216" fill="${C.text3}" font-size="11">${esc(`${followers} followers · ${languages.length} languages`)}</text>
+    <text x="20" y="198" fill="${C.text3}" font-size="11">${esc(`${repoCount} repos · ${stars} stars · ${followers} followers`)}</text>
+    <text x="20" y="216" fill="${C.text3}" font-size="11">${esc(`${members} members · ${contributors} contributors`)}</text>
     <text x="20" y="244" fill="${C.accent}" font-size="13">$ status</text>
     <text x="20" y="262" fill="${C.text3}" font-size="11">${esc(`${total30} commits · last 30 days`)}</text>
   </g>`);
@@ -206,9 +238,9 @@ const statCells = [
   [String(stars), 'stars', 'across projects', C.gold],
   [String(forks), 'forks', 'community', C.green],
   [String(followers), 'followers', 'on GitHub', C.purple],
+  [String(members), 'members', 'organization', C.text],
+  [String(contributors), 'contributors', 'public commits', C.text2],
   [String(total30), 'commits · 30d', 'public activity', C.text2],
-  [String(openIssues), 'open issues', 'all repos', C.text],
-  [String(openPRs), 'open PRs', 'all repos', C.text2],
   [String(languages.length), 'languages', 'in public repos', C.accent],
 ];
 
@@ -335,4 +367,4 @@ for (const [name, content] of Object.entries(files)) {
   writeFileSync(join(ASSETS, name), content);
 }
 
-console.log(`Refreshed ${ORG} telemetry: ${repoCount} repos, ${stars} stars, ${followers} followers, ${total30} commits/30d, ${languages.length} languages`);
+console.log(`Refreshed ${ORG} telemetry: ${repoCount} repos, ${stars} stars, ${followers} followers, ${members} members, ${contributors} contributors, ${total30} commits/30d, ${languages.length} languages`);
