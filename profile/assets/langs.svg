@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 240" width="920" height="240" role="img" aria-label="Top languages for VoltEdge Innovation Community">
+  <rect x="0.5" y="0.5" width="919" height="239" rx="14" fill="#0b1220" stroke="#223049"/>
+    <rect x="1" y="1" width="918" height="44" rx="14" fill="#111c2e"/>
+  <rect x="1" y="29" width="918" height="16" fill="#111c2e"/>
+  <line x1="1" y1="45.5" x2="919" y2="45.5" stroke="#223049"/>
+  <circle cx="26" cy="23" r="6" fill="#ff5f57"/>
+  <circle cx="48" cy="23" r="6" fill="#febc2e"/>
+  <circle cx="70" cy="23" r="6" fill="#28c840"/>
+  <text x="96" y="28" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="13">~/languages --by-size</text>
+  <text x="896" y="28" text-anchor="end" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="11">3 languages</text>
+  <g font-family="Consolas, 'SFMono-Regular', monospace">
+    <text x="24" y="82" fill="#a3a9b8" font-size="12">CSS</text>
+    <rect x="170" y="72" width="600" height="11" rx="4" fill="#151d2b"/>
+    <rect x="170" y="72" width="284.1" height="11" rx="4" fill="#663399"/>
+    <text x="800" y="82" fill="#7a8296" font-size="11">47%</text>
+  </g>
+  <g font-family="Consolas, 'SFMono-Regular', monospace">
+    <text x="24" y="116" fill="#a3a9b8" font-size="12">HTML</text>
+    <rect x="170" y="106" width="600" height="11" rx="4" fill="#151d2b"/>
+    <rect x="170" y="106" width="224.0" height="11" rx="4" fill="#e34c26"/>
+    <text x="800" y="116" fill="#7a8296" font-size="11">37%</text>
+  </g>
+  <g font-family="Consolas, 'SFMono-Regular', monospace">
+    <text x="24" y="150" fill="#a3a9b8" font-size="12">JavaScript</text>
+    <rect x="170" y="140" width="600" height="11" rx="4" fill="#151d2b"/>
+    <rect x="170" y="140" width="91.9" height="11" rx="4" fill="#f1e05a"/>
+    <text x="800" y="150" fill="#7a8296" font-size="11">15%</text>
+  </g>
+</svg>

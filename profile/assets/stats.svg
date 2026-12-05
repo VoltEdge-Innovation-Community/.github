@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 270" width="920" height="270" role="img" aria-label="Live organization statistics for VoltEdge Innovation Community">
+  <rect x="0.5" y="0.5" width="919" height="269" rx="14" fill="#0b1220" stroke="#223049"/>
+    <rect x="1" y="1" width="918" height="44" rx="14" fill="#111c2e"/>
+  <rect x="1" y="29" width="918" height="16" fill="#111c2e"/>
+  <line x1="1" y1="45.5" x2="919" y2="45.5" stroke="#223049"/>
+  <circle cx="26" cy="23" r="6" fill="#ff5f57"/>
+  <circle cx="48" cy="23" r="6" fill="#febc2e"/>
+  <circle cx="70" cy="23" r="6" fill="#28c840"/>
+  <text x="96" y="28" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="13">~/stats --live</text>
+  <text x="896" y="28" text-anchor="end" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="11">refreshed 2026-12-05</text>
+  <line x1="230" y1="46" x2="230" y2="270" stroke="rgba(238,240,245,0.05)"/>
+  <line x1="460" y1="46" x2="460" y2="270" stroke="rgba(238,240,245,0.05)"/>
+  <line x1="690" y1="46" x2="690" y2="270" stroke="rgba(238,240,245,0.05)"/>
+  <line x1="20" y1="165" x2="900" y2="165" stroke="rgba(238,240,245,0.05)"/>
+    <g text-anchor="middle" font-family="Consolas, 'SFMono-Regular', monospace">
+      <text x="115" y="105" fill="#f5b301" font-size="36" font-weight="500">3</text>
+      <text x="115" y="130" fill="#a3a9b8" font-size="13">public repos</text>
+      <text x="115" y="149" fill="#7a8296" font-size="10">organization</text>
+    </g>
+    <g text-anchor="middle" font-family="Consolas, 'SFMono-Regular', monospace">
+      <text x="345" y="105" fill="#d9a441" font-size="36" font-weight="500">2</text>
+      <text x="345" y="130" fill="#a3a9b8" font-size="13">stars</text>
+      <text x="345" y="149" fill="#7a8296" font-size="10">across projects</text>
+    </g>
+    <g text-anchor="middle" font-family="Consolas, 'SFMono-Regular', monospace">
+      <text x="575" y="105" fill="#4cc38a" font-size="36" font-weight="500">0</text>
+      <text x="575" y="130" fill="#a3a9b8" font-size="13">forks</text>
+      <text x="575" y="149" fill="#7a8296" font-size="10">community</text>
+    </g>
+    <g text-anchor="middle" font-family="Consolas, 'SFMono-Regular', monospace">
+      <text x="805" y="105" fill="#a78bfa" font-size="36" font-weight="500">1</text>
+      <text x="805" y="130" fill="#a3a9b8" font-size="13">followers</text>
+      <text x="805" y="149" fill="#7a8296" font-size="10">on GitHub</text>
+    </g>
+    <g text-anchor="middle" font-family="Consolas, 'SFMono-Regular', monospace">
+      <text x="115" y="210" fill="#a3a9b8" font-size="36" font-weight="500">47</text>
+      <text x="115" y="235" fill="#a3a9b8" font-size="13">commits · 30d</text>
+      <text x="115" y="254" fill="#7a8296" font-size="10">public activity</text>
+    </g>
+    <g text-anchor="middle" font-family="Consolas, 'SFMono-Regular', monospace">
+      <text x="345" y="210" fill="#eef0f5" font-size="36" font-weight="500">0</text>
+      <text x="345" y="235" fill="#a3a9b8" font-size="13">open issues</text>
+      <text x="345" y="254" fill="#7a8296" font-size="10">all repos</text>
+    </g>
+    <g text-anchor="middle" font-family="Consolas, 'SFMono-Regular', monospace">
+      <text x="575" y="210" fill="#a3a9b8" font-size="36" font-weight="500">0</text>
+      <text x="575" y="235" fill="#a3a9b8" font-size="13">open PRs</text>
+      <text x="575" y="254" fill="#7a8296" font-size="10">all repos</text>
+    </g>
+    <g text-anchor="middle" font-family="Consolas, 'SFMono-Regular', monospace">
+      <text x="805" y="210" fill="#f5b301" font-size="36" font-weight="500">3</text>
+      <text x="805" y="235" fill="#a3a9b8" font-size="13">languages</text>
+      <text x="805" y="254" fill="#7a8296" font-size="10">in public repos</text>
+    </g>
+</svg>

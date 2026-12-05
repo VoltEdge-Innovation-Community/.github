@@ -1,0 +1,51 @@
+name: Refresh org profile telemetry
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: org-profile-telemetry
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Regenerate live org assets
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ORG_LOGIN: VoltEdge-Innovation-Community
+          ORG_TAGLINE: 'Driven by Volts, Defined by Vision.'
+          ORG_ACCENT: '#f5b301'
+        run: node scripts/update-org-profile.mjs
+
+      - name: Commit refreshed assets
+        env:
+          GIT_EDITOR: true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/assets
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh live org profile telemetry"
+            if ! git pull --rebase origin main; then
+              git checkout --ours profile/assets
+              git add profile/assets
+              git rebase --continue
+            fi
+            git push
+          fi

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" width="960" height="220" role="img" aria-label="Live telemetry banner for VoltEdge Innovation Community">
+  <rect x="0.5" y="0.5" width="959" height="219" rx="14" fill="#0b1220" stroke="#223049"/>
+  <g stroke="rgba(238,240,245,0.05)" stroke-width="1">
+    <line x1="28" y1="45" x2="28" y2="176"/>
+    <line x1="88" y1="45" x2="88" y2="176"/>
+    <line x1="148" y1="45" x2="148" y2="176"/>
+    <line x1="208" y1="45" x2="208" y2="176"/>
+    <line x1="268" y1="45" x2="268" y2="176"/>
+    <line x1="328" y1="45" x2="328" y2="176"/>
+    <line x1="388" y1="45" x2="388" y2="176"/>
+    <line x1="448" y1="45" x2="448" y2="176"/>
+    <line x1="508" y1="45" x2="508" y2="176"/>
+    <line x1="568" y1="45" x2="568" y2="176"/>
+    <line x1="628" y1="45" x2="628" y2="176"/>
+    <line x1="688" y1="45" x2="688" y2="176"/>
+    <line x1="748" y1="45" x2="748" y2="176"/>
+    <line x1="808" y1="45" x2="808" y2="176"/>
+    <line x1="868" y1="45" x2="868" y2="176"/>
+    <line x1="928" y1="45" x2="928" y2="176"/>
+    <line x1="28" y1="46" x2="932" y2="46"/>
+    <line x1="28" y1="89" x2="932" y2="89"/>
+    <line x1="28" y1="132" x2="932" y2="132"/>
+    <line x1="28" y1="175" x2="932" y2="175"/>
+  </g>
+  <rect x="-320" y="45" width="240" height="131" fill="rgba(90,209,216,0.05)">
+    <animateTransform attributeName="transform" type="translate" from="0 0" to="1280 0" dur="9s" repeatCount="indefinite"/>
+  </rect>
+    <rect x="1" y="1" width="958" height="44" rx="14" fill="#111c2e"/>
+  <rect x="1" y="29" width="958" height="16" fill="#111c2e"/>
+  <line x1="1" y1="45.5" x2="959" y2="45.5" stroke="#223049"/>
+  <circle cx="26" cy="23" r="6" fill="#ff5f57"/>
+  <circle cx="48" cy="23" r="6" fill="#febc2e"/>
+  <circle cx="70" cy="23" r="6" fill="#28c840"/>
+  <text x="96" y="28" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="13">voltedge-innovation-community@github: ~/profile</text>
+  
+  <g font-family="Consolas, 'SFMono-Regular', monospace">
+    <text x="30" y="92" fill="#f5b301" font-size="16">$ whoami</text>
+    <text x="150" y="94" fill="#eef0f5" font-size="28" font-weight="500">VoltEdge Innovation Community</text>
+    <line x1="150" y1="100" x2="430" y2="100" stroke="#f5b301" stroke-width="1" opacity="0.35"/>
+    <text x="30" y="130" fill="#f5b301" font-size="16">$ mission</text>
+    <text x="150" y="130" fill="#a3a9b8" font-size="16">Driven by Volts, Defined by Vision.</text>
+    <text x="30" y="164" fill="#f5b301" font-size="16">$ signal</text>
+    <text x="150" y="164" fill="#a3a9b8" font-size="16">3 repos · 2 stars · 1 followers</text>
+    <text x="30" y="198" fill="#f5b301" font-size="16">$ status</text>
+    <text x="150" y="198" fill="#7a8296" font-size="13">47 commits · last 30 days · 3 languages</text>
+  </g>
+</svg>

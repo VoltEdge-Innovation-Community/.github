@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 250" width="440" height="250" role="img" aria-label="Live 30-day commit activity for VoltEdge Innovation Community">
+  <rect x="0.5" y="0.5" width="439" height="249" rx="14" fill="#0b1220" stroke="#223049"/>
+    <rect x="1" y="1" width="438" height="44" rx="14" fill="#111c2e"/>
+  <rect x="1" y="29" width="438" height="16" fill="#111c2e"/>
+  <line x1="1" y1="45.5" x2="439" y2="45.5" stroke="#223049"/>
+  <circle cx="26" cy="23" r="6" fill="#ff5f57"/>
+  <circle cx="48" cy="23" r="6" fill="#febc2e"/>
+  <circle cx="70" cy="23" r="6" fill="#28c840"/>
+  <text x="96" y="28" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="13">~/activity --commits</text>
+  
+  <line x1="38" y1="192.0" x2="414" y2="192.0" stroke="rgba(238,240,245,0.05)"/>
+    <text x="30" y="195.0" text-anchor="end" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">0</text>
+  <line x1="38" y1="155.3" x2="414" y2="155.3" stroke="rgba(238,240,245,0.05)"/>
+    <text x="30" y="158.3" text-anchor="end" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">17</text>
+  <line x1="38" y1="118.7" x2="414" y2="118.7" stroke="rgba(238,240,245,0.05)"/>
+    <text x="30" y="121.7" text-anchor="end" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">33</text>
+  <line x1="38" y1="82.0" x2="414" y2="82.0" stroke="rgba(238,240,245,0.05)"/>
+    <text x="30" y="85.0" text-anchor="end" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">50</text>
+  <rect x="40.3" y="190.0" width="8" height="2.0" rx="3" fill="#151d2b"/>
+  <rect x="52.8" y="190.0" width="8" height="2.0" rx="3" fill="#151d2b"/>
+  <rect x="65.3" y="190.0" width="8" height="2.0" rx="3" fill="#151d2b"/>
+  <rect x="77.9" y="190.0" width="8" height="2.0" rx="3" fill="#151d2b"/>
+  <rect x="90.4" y="190.0" width="8" height="2.0" rx="3" fill="#151d2b"/>
+  <rect x="102.9" y="190.0" width="8" height="2.0" rx="3" fill="#151d2b"/>
+  <rect x="115.5" y="190.0" width="8" height="2.0" rx="3" fill="#151d2b"/>
+  <rect x="128.0" y="190.0" width="8" height="2.0" rx="3" fill="#151d2b"/>
+  <rect x="140.5" y="190.0" width="8" height="2.0" rx="3" fill="#151d2b"/>
+  <rect x="153.1" y="190.0" width="8" height="2.0" rx="3" fill="#151d2b"/>
+  <rect x="165.6" y="190.0" width="8" height="2.0" rx="3" fill="#151d2b"/>
+  <rect x="178.1" y="190.0" width="8" height="2.0" rx="3" fill="#151d2b"/>
+  <rect x="190.7" y="190.0" width="8" height="2.0" rx="3" fill="#151d2b"/>
+  <rect x="203.2" y="190.0" width="8" height="2.0" rx="3" fill="#151d2b"/>
+  <rect x="215.7" y="190.0" width="8" height="2.0" rx="3" fill="#151d2b"/>
+  <rect x="228.3" y="190.0" width="8" height="2.0" rx="3" fill="#151d2b"/>
+  <rect x="240.8" y="190.0" width="8" height="2.0" rx="3" fill="#151d2b"/>
+  <rect x="253.3" y="190.0" width="8" height="2.0" rx="3" fill="#151d2b"/>
+  <rect x="265.9" y="190.0" width="8" height="2.0" rx="3" fill="#151d2b"/>
+  <rect x="278.4" y="190.0" width="8" height="2.0" rx="3" fill="#151d2b"/>
+  <rect x="290.9" y="190.0" width="8" height="2.0" rx="3" fill="#151d2b"/>
+  <rect x="303.5" y="190.0" width="8" height="2.0" rx="3" fill="#151d2b"/>
+  <rect x="316.0" y="190.0" width="8" height="2.0" rx="3" fill="#151d2b"/>
+  <rect x="328.5" y="190.0" width="8" height="2.0" rx="3" fill="#151d2b"/>
+  <rect x="341.1" y="110.6" width="8" height="81.4" rx="3" fill="#f5b301"/>
+  <rect x="353.6" y="178.8" width="8" height="13.2" rx="3" fill="#f5b301"/>
+  <rect x="366.1" y="190.0" width="8" height="2.0" rx="3" fill="#151d2b"/>
+  <rect x="378.7" y="190.0" width="8" height="2.0" rx="3" fill="#151d2b"/>
+  <rect x="391.2" y="183.2" width="8" height="8.8" rx="3" fill="#f5b301"/>
+  <rect x="403.7" y="190.0" width="8" height="2.0" rx="3" fill="#151d2b"/>
+  <text x="44.3" y="212" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">Nov 06</text>
+    
+    
+    
+    
+    
+    
+    <text x="132.0" y="212" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">Nov 13</text>
+    
+    
+    
+    
+    
+    
+    <text x="219.7" y="212" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">Nov 20</text>
+    
+    
+    
+    
+    
+    
+    <text x="307.5" y="212" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">Nov 27</text>
+    
+    
+    
+    
+    
+    
+    <text x="395.2" y="212" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">Dec 04</text>
+    <text x="407.7" y="212" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">Dec 05</text>
+  <text x="20" y="238" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">47 commits · last 30 days</text>
+</svg>

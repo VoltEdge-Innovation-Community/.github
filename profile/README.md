@@ -9,6 +9,34 @@
   <a href="https://github.com/VoltEdge-Innovation-Community"><img src="https://img.shields.io/badge/GitHub-VoltEdge--Innovation--Community-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub: VoltEdge Innovation Community" /></a>
 </p>
 
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/VoltEdge-Innovation-Community/.github/main/profile/assets/banner-mobile.svg" />
+    <img src="https://raw.githubusercontent.com/VoltEdge-Innovation-Community/.github/main/profile/assets/banner.svg" width="100%" alt="Live telemetry banner for VoltEdge Innovation Community" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/VoltEdge-Innovation-Community/.github/main/profile/assets/stats-mobile.svg" />
+    <img src="https://raw.githubusercontent.com/VoltEdge-Innovation-Community/.github/main/profile/assets/stats.svg" width="100%" alt="Live organization statistics for VoltEdge Innovation Community" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/VoltEdge-Innovation-Community/.github/main/profile/assets/activity-mobile.svg" />
+    <img src="https://raw.githubusercontent.com/VoltEdge-Innovation-Community/.github/main/profile/assets/activity.svg" width="100%" alt="Live 30-day commit activity for VoltEdge Innovation Community" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/VoltEdge-Innovation-Community/.github/main/profile/assets/langs-mobile.svg" />
+    <img src="https://raw.githubusercontent.com/VoltEdge-Innovation-Community/.github/main/profile/assets/langs.svg" width="100%" alt="Top languages at VoltEdge Innovation Community" />
+  </picture>
+</p>
+
 <details open>
   <summary><code>About VIC</code></summary>
   <p align="center">
