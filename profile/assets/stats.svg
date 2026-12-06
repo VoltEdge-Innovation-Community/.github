@@ -7,7 +7,7 @@
   <circle cx="48" cy="23" r="6" fill="#febc2e"/>
   <circle cx="70" cy="23" r="6" fill="#28c840"/>
   <text x="96" y="28" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="13">~/stats --live</text>
-  <text x="896" y="28" text-anchor="end" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="11">refreshed 2026-12-05</text>
+  <text x="896" y="28" text-anchor="end" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="11">refreshed 2026-12-06</text>
   <line x1="230" y1="46" x2="230" y2="480" stroke="rgba(238,240,245,0.05)"/>
   <line x1="460" y1="46" x2="460" y2="480" stroke="rgba(238,240,245,0.05)"/>
   <line x1="690" y1="46" x2="690" y2="480" stroke="rgba(238,240,245,0.05)"/>
@@ -55,7 +55,7 @@
       <text x="805" y="254" fill="#7a8296" font-size="10">public commits</text>
     </g>
     <g text-anchor="middle" font-family="Consolas, 'SFMono-Regular', monospace">
-      <text x="115" y="315" fill="#a3a9b8" font-size="36" font-weight="500">64</text>
+      <text x="115" y="315" fill="#a3a9b8" font-size="36" font-weight="500">65</text>
       <text x="115" y="340" fill="#a3a9b8" font-size="13">commits · 30d</text>
       <text x="115" y="359" fill="#7a8296" font-size="10">activity</text>
     </g>
@@ -75,7 +75,7 @@
       <text x="805" y="359" fill="#7a8296" font-size="10">all repos</text>
     </g>
     <g text-anchor="middle" font-family="Consolas, 'SFMono-Regular', monospace">
-      <text x="460" y="420" fill="#4cc38a" font-size="36" font-weight="500">65</text>
+      <text x="460" y="420" fill="#4cc38a" font-size="36" font-weight="500">66</text>
       <text x="460" y="445" fill="#a3a9b8" font-size="13">total commits</text>
       <text x="460" y="464" fill="#7a8296" font-size="10">all time · all repos</text>
     </g>
