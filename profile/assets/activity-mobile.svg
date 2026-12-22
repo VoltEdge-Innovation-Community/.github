@@ -45,7 +45,7 @@
   <rect x="366.1" y="181.0" width="8" height="11.0" rx="3" fill="#f5b301"/>
   <rect x="378.7" y="178.8" width="8" height="13.2" rx="3" fill="#f5b301"/>
   <rect x="391.2" y="185.4" width="8" height="6.6" rx="3" fill="#f5b301"/>
-  <rect x="403.7" y="189.0" width="8" height="3.0" rx="3" fill="#f5b301"/>
+  <rect x="403.7" y="187.6" width="8" height="4.4" rx="3" fill="#f5b301"/>
   <text x="44.3" y="212" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">Nov 23</text>
     
     
@@ -76,5 +76,5 @@
     
     <text x="395.2" y="212" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">Dec 21</text>
     <text x="407.7" y="212" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">Dec 22</text>
-  <text x="20" y="238" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">112 commits · last 30 days</text>
+  <text x="20" y="238" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="10">113 commits · last 30 days</text>
 </svg>
