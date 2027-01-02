@@ -17,7 +17,7 @@
   <line x1="38" y1="82.0" x2="414" y2="82.0" stroke="rgba(238,240,245,0.05)"/>
     <text x="30" y="85.0" text-anchor="end" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">10</text>
   <rect x="40.3" y="93.0" width="8" height="99.0" rx="3" fill="#f5b301"/>
-  <rect x="52.8" y="115.0" width="8" height="77.0" rx="3" fill="#f5b301"/>
+  <rect x="52.8" y="126.0" width="8" height="66.0" rx="3" fill="#f5b301"/>
   <rect x="65.3" y="148.0" width="8" height="44.0" rx="3" fill="#f5b301"/>
   <rect x="77.9" y="170.0" width="8" height="22.0" rx="3" fill="#f5b301"/>
   <rect x="90.4" y="170.0" width="8" height="22.0" rx="3" fill="#f5b301"/>
@@ -45,7 +45,7 @@
   <rect x="366.1" y="148.0" width="8" height="44.0" rx="3" fill="#f5b301"/>
   <rect x="378.7" y="148.0" width="8" height="44.0" rx="3" fill="#f5b301"/>
   <rect x="391.2" y="159.0" width="8" height="33.0" rx="3" fill="#f5b301"/>
-  <rect x="403.7" y="170.0" width="8" height="22.0" rx="3" fill="#f5b301"/>
+  <rect x="403.7" y="159.0" width="8" height="33.0" rx="3" fill="#f5b301"/>
   <text x="44.3" y="212" text-anchor="middle" fill="#7a8296" font-family="Consolas, 'SFMono-Regular', monospace" font-size="9">Dec 04</text>
     
     
